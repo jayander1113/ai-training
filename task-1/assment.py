@@ -89,6 +89,7 @@
 #                salary)break
 #         print ("employee:",name, "salary:",salary)
 # *****************************************************************************
+# TASK---2
 # import pandas as pd
 # df = pd.read_csv ("employees.csv")
 # above_50000 =[
@@ -154,5 +155,39 @@
 #           except requests.requestexception as e:
 #               print("request error:",e)
 # *********************************************************************************
+import json
+data = {
+    "users":[
+        {
+            "id":1,
+            "name":"arun",
+            "email": "arun@gmail.com",
+            "adress":{
+                "city":"chennai"
+                "state":"tamilnadu"
+                
+            }
+            
+        },
+        "id":2,
+                    "name":"jayander",
+                    "email": "jayander@gmail.com",
+                    "adress":{
+                        "city":"viajayawada"
+                        "state":"andhrapradesh"
+                        
+    ]
+}
+    user = data.get("users",[])
+    for user in users:
+        name = user.get("name")
+        email = user.get("email")
+        adress = user.get("adress",{})
+        city = adress.get("city")
+        state = adress.get("statae")
+        print(name,email,city,state)
+with open("users.json","w") as file:
+    json.dump(users,file,indent=4)
+    print("data saved")
 
         
